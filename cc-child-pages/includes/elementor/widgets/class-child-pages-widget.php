@@ -87,6 +87,8 @@ final class Child_Pages_Widget extends Widget_Base {
 		$this->add_control(
 			'parent_page_id',
 			array(
+				'default'     => '',
+				'placeholder' => '0',
 				'label'       => __( 'Parent page ID', 'cc-child-pages' ),
 				'type'        => Controls_Manager::NUMBER,
 				'min'         => 0,

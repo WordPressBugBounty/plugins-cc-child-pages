@@ -2,22 +2,22 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: CC Child Pages 2.1.1\n"
+"Project-Id-Version: CC Child Pages 2.1.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cc-child-pages\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-03-05T16:42:30+00:00\n"
+"POT-Creation-Date: 2026-04-14T14:41:24+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: cc-child-pages\n"
 
 #. Plugin Name of the plugin
 #: index.php
-#: includes/ccchildpages.php:1355
-#: includes/ccchildpages.php:1356
+#: includes/ccchildpages.php:1380
+#: includes/ccchildpages.php:1381
 #: includes/ccchildpages_widget.php:19
 #: includes/elementor/widgets/class-child-pages-widget.php:22
 msgid "CC Child Pages"
@@ -43,169 +43,169 @@ msgstr ""
 msgid "https://caterhamcomputing.co.uk"
 msgstr ""
 
-#: includes/ccchildpages.php:78
+#: includes/ccchildpages.php:99
 msgid "Read more ..."
 msgstr ""
 
-#: includes/ccchildpages.php:661
+#: includes/ccchildpages.php:686
 msgid "Author: "
 msgstr ""
 
-#: includes/ccchildpages.php:665
+#: includes/ccchildpages.php:690
 msgid "Created: "
 msgstr ""
 
-#: includes/ccchildpages.php:669
+#: includes/ccchildpages.php:694
 msgid "Modified: "
 msgstr ""
 
-#: includes/ccchildpages.php:1128
+#: includes/ccchildpages.php:1153
 msgid "Usage summary"
 msgstr ""
 
-#: includes/ccchildpages.php:1130
+#: includes/ccchildpages.php:1155
 msgid "Published pages:"
 msgstr ""
 
-#: includes/ccchildpages.php:1131
+#: includes/ccchildpages.php:1156
 msgid "Pages with child pages:"
 msgstr ""
 
-#: includes/ccchildpages.php:1132
+#: includes/ccchildpages.php:1157
 msgid "Pages using CC Child Pages (block or shortcode):"
 msgstr ""
 
-#: includes/ccchildpages.php:1137
+#: includes/ccchildpages.php:1162
 msgid "Recently updated parent pages"
 msgstr ""
 
-#: includes/ccchildpages.php:1149
-#: includes/ccchildpages.php:1378
-#: includes/ccchildpages.php:1379
+#: includes/ccchildpages.php:1174
+#: includes/ccchildpages.php:1403
+#: includes/ccchildpages.php:1404
 msgid "Settings"
 msgstr ""
 
-#: includes/ccchildpages.php:1150
-#: includes/ccchildpages.php:1664
+#: includes/ccchildpages.php:1175
+#: includes/ccchildpages.php:1689
 #: build/cc-child-pages/index.js:11
 #: src/cc-child-pages/edit.js:268
 msgid "Documentation"
 msgstr ""
 
-#: includes/ccchildpages.php:1151
+#: includes/ccchildpages.php:1176
 msgid "Examples"
 msgstr ""
 
-#: includes/ccchildpages.php:1157
+#: includes/ccchildpages.php:1182
 msgid "Need more skins and customisation options?"
 msgstr ""
 
-#: includes/ccchildpages.php:1158
-#: includes/ccchildpages.php:1389
+#: includes/ccchildpages.php:1183
+#: includes/ccchildpages.php:1414
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: includes/ccchildpages.php:1161
+#: includes/ccchildpages.php:1186
 msgid "Hide this widget"
 msgstr ""
 
-#: includes/ccchildpages.php:1285
+#: includes/ccchildpages.php:1310
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: includes/ccchildpages.php:1390
+#: includes/ccchildpages.php:1415
 msgid "Upgrade"
 msgstr ""
 
-#: includes/ccchildpages.php:1415
+#: includes/ccchildpages.php:1440
 msgid "CC Child Pages options"
 msgstr ""
 
-#: includes/ccchildpages.php:1432
-#: includes/ccchildpages.php:1436
+#: includes/ccchildpages.php:1457
+#: includes/ccchildpages.php:1461
 msgid "Add button to the visual editor (Classic Editor)"
 msgstr ""
 
-#: includes/ccchildpages.php:1446
-#: includes/ccchildpages.php:1479
+#: includes/ccchildpages.php:1471
+#: includes/ccchildpages.php:1504
 msgid "Yes"
 msgstr ""
 
-#: includes/ccchildpages.php:1456
-#: includes/ccchildpages.php:1490
+#: includes/ccchildpages.php:1481
+#: includes/ccchildpages.php:1515
 msgid "No"
 msgstr ""
 
-#: includes/ccchildpages.php:1464
-#: includes/ccchildpages.php:1468
+#: includes/ccchildpages.php:1489
+#: includes/ccchildpages.php:1493
 msgid "Enqueue Skins CSS"
 msgstr ""
 
-#: includes/ccchildpages.php:1494
+#: includes/ccchildpages.php:1519
 msgid "If you are providing your own CSS for the styling of the child pages, you can opt to not load the CSS for the Skins."
 msgstr ""
 
-#: includes/ccchildpages.php:1503
+#: includes/ccchildpages.php:1528
 msgid "Custom CSS"
 msgstr ""
 
-#: includes/ccchildpages.php:1509
+#: includes/ccchildpages.php:1534
 msgid "Deprecated:"
 msgstr ""
 
-#: includes/ccchildpages.php:1510
+#: includes/ccchildpages.php:1535
 msgid "This function is deprecated and may be removed in future releases. It is strongly recommended that all custom CSS is moved to the theme customiser."
 msgstr ""
 
-#: includes/ccchildpages.php:1537
+#: includes/ccchildpages.php:1562
 msgid "Save Changes"
 msgstr ""
 
-#: includes/ccchildpages.php:1677
+#: includes/ccchildpages.php:1702
 msgid "Settings..."
 msgstr ""
 
-#: includes/ccchildpages.php:1678
+#: includes/ccchildpages.php:1703
 msgid "Rate this plugin..."
 msgstr ""
 
-#: includes/ccchildpages.php:1810
-#: includes/ccchildpages.php:1818
-#: includes/elementor/widgets/class-child-pages-widget.php:231
-#: includes/elementor/widgets/class-child-pages-widget.php:487
+#: includes/ccchildpages.php:1835
+#: includes/ccchildpages.php:1843
+#: includes/elementor/widgets/class-child-pages-widget.php:233
+#: includes/elementor/widgets/class-child-pages-widget.php:489
 #: build/cc-child-pages/index.js:11
 #: src/cc-child-pages/edit.js:121
 msgid "Simple"
 msgstr ""
 
-#: includes/ccchildpages.php:1811
-#: includes/ccchildpages.php:1819
+#: includes/ccchildpages.php:1836
+#: includes/ccchildpages.php:1844
 #: build/cc-child-pages/index.js:11
 #: src/cc-child-pages/edit.js:122
 msgid "Red"
 msgstr ""
 
-#: includes/ccchildpages.php:1812
-#: includes/ccchildpages.php:1820
+#: includes/ccchildpages.php:1837
+#: includes/ccchildpages.php:1845
 #: build/cc-child-pages/index.js:11
 #: src/cc-child-pages/edit.js:123
 msgid "Green"
 msgstr ""
 
-#: includes/ccchildpages.php:1813
-#: includes/ccchildpages.php:1821
+#: includes/ccchildpages.php:1838
+#: includes/ccchildpages.php:1846
 #: build/cc-child-pages/index.js:11
 #: src/cc-child-pages/edit.js:124
 msgid "Blue"
 msgstr ""
 
-#: includes/ccchildpages.php:1814
+#: includes/ccchildpages.php:1839
 #: build/cc-child-pages/index.js:11
 #: src/cc-child-pages/edit.js:125
 msgid "Sleek"
 msgstr ""
 
-#: includes/ccchildpages.php:1815
+#: includes/ccchildpages.php:1840
 #: build/cc-child-pages/index.js:11
 #: src/cc-child-pages/edit.js:126
 msgid "Bold"
@@ -324,6 +324,7 @@ msgid "Value of 2 (or greater) specifies the depth (or level) to descend in disp
 msgstr ""
 
 #: includes/elementor/class-elementor-integration.php:35
+#: index.php:134
 msgid "CC Plugins"
 msgstr ""
 
@@ -358,174 +359,174 @@ msgstr ""
 msgid "When using templates, you may need to set a specific parent ID."
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:90
+#: includes/elementor/widgets/class-child-pages-widget.php:92
 msgid "Parent page ID"
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:95
+#: includes/elementor/widgets/class-child-pages-widget.php:97
 msgid "Used when “Children of a specific parent ID” is selected. Use 0 to show top-level pages."
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:102
+#: includes/elementor/widgets/class-child-pages-widget.php:104
 msgid "Page IDs"
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:106
+#: includes/elementor/widgets/class-child-pages-widget.php:108
 msgid "Comma-separated list of page or post IDs to include."
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:113
+#: includes/elementor/widgets/class-child-pages-widget.php:115
 #: build/cc-child-pages/index.js:11
 #: src/cc-child-pages/edit.js:1703
 msgid "Depth"
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:124
+#: includes/elementor/widgets/class-child-pages-widget.php:126
 #: build/cc-child-pages/index.js:11
 #: src/cc-child-pages/edit.js:1386
 msgid "Include current page"
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:134
+#: includes/elementor/widgets/class-child-pages-widget.php:136
 #: build/cc-child-pages/index.js:11
 #: src/cc-child-pages/edit.js:1531
 msgid "Order by"
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:138
+#: includes/elementor/widgets/class-child-pages-widget.php:140
 #: build/cc-child-pages/index.js:11
 #: src/cc-child-pages/edit.js:1544
 msgid "Menu order"
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:139
+#: includes/elementor/widgets/class-child-pages-widget.php:141
 #: build/cc-child-pages/index.js:11
 #: src/cc-child-pages/edit.js:585
 #: src/cc-child-pages/edit.js:1572
 msgid "Title"
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:140
+#: includes/elementor/widgets/class-child-pages-widget.php:142
 #: build/cc-child-pages/index.js:11
 #: src/cc-child-pages/edit.js:1593
 msgid "Date"
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:148
+#: includes/elementor/widgets/class-child-pages-widget.php:150
 #: build/cc-child-pages/index.js:11
 #: src/cc-child-pages/edit.js:1655
 msgid "Order"
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:161
+#: includes/elementor/widgets/class-child-pages-widget.php:163
 #: build/cc-child-pages/index.js:11
 #: src/cc-child-pages/edit.js:1752
 msgid "Offset"
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:172
+#: includes/elementor/widgets/class-child-pages-widget.php:174
 msgid "Limit"
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:176
+#: includes/elementor/widgets/class-child-pages-widget.php:178
 msgid "-1 means no limit."
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:183
+#: includes/elementor/widgets/class-child-pages-widget.php:185
 msgid "Posts per page (pagination)"
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:187
+#: includes/elementor/widgets/class-child-pages-widget.php:189
 msgid "-1 disables pagination in most setups."
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:199
+#: includes/elementor/widgets/class-child-pages-widget.php:201
 msgid "Layout"
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:207
+#: includes/elementor/widgets/class-child-pages-widget.php:209
 msgid "Force list layout"
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:217
+#: includes/elementor/widgets/class-child-pages-widget.php:219
 #: build/cc-child-pages/index.js:11
 #: src/cc-child-pages/edit.js:316
 msgid "Columns"
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:223
+#: includes/elementor/widgets/class-child-pages-widget.php:225
 msgid "Leave blank to use the skin default."
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:251
+#: includes/elementor/widgets/class-child-pages-widget.php:253
 #: build/cc-child-pages/index.js:11
 #: src/cc-child-pages/edit.js:403
 msgid "Skin"
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:262
+#: includes/elementor/widgets/class-child-pages-widget.php:264
 msgid "Show thumbnails"
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:273
+#: includes/elementor/widgets/class-child-pages-widget.php:275
 msgid "Link thumbnails"
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:287
+#: includes/elementor/widgets/class-child-pages-widget.php:289
 #: build/cc-child-pages/index.js:11
 #: src/cc-child-pages/edit.js:532
 msgid "Lazy load images"
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:301
+#: includes/elementor/widgets/class-child-pages-widget.php:303
 msgid "Link titles"
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:318
+#: includes/elementor/widgets/class-child-pages-widget.php:320
 #: build/cc-child-pages/index.js:11
 #: src/cc-child-pages/edit.js:339
 msgid "Use legacy CSS"
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:328
+#: includes/elementor/widgets/class-child-pages-widget.php:330
 msgid "Extra CSS class"
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:330
+#: includes/elementor/widgets/class-child-pages-widget.php:332
 msgid "Added to the shortcode wrapper."
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:343
+#: includes/elementor/widgets/class-child-pages-widget.php:345
 msgid "Content display"
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:352
+#: includes/elementor/widgets/class-child-pages-widget.php:354
 msgid "Hide title"
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:362
+#: includes/elementor/widgets/class-child-pages-widget.php:364
 msgid "Hide excerpt"
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:372
+#: includes/elementor/widgets/class-child-pages-widget.php:374
 msgid "Hide “Read more …” link"
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:382
+#: includes/elementor/widgets/class-child-pages-widget.php:384
 #: build/cc-child-pages/index.js:11
 #: src/cc-child-pages/edit.js:859
 msgid "Truncate excerpt"
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:392
+#: includes/elementor/widgets/class-child-pages-widget.php:394
 msgid "Excerpt words"
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:404
+#: includes/elementor/widgets/class-child-pages-widget.php:406
 msgid "Heading"
 msgstr ""
 
-#: includes/elementor/widgets/class-child-pages-widget.php:406
+#: includes/elementor/widgets/class-child-pages-widget.php:408
 msgid "Optional heading shown above the grid or list."
 msgstr ""
 

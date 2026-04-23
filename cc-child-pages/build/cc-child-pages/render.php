@@ -173,6 +173,22 @@ if ( ! function_exists( 'cccp_sanitize_meta_key' ) ) {
 		return preg_match( '/^[A-Za-z0-9_:\-\.]+$/', $k ) ? $k : '';
 	}
 }
+if ( ! function_exists( 'cccp_sanitize_template_plain_text' ) ) {
+	/**
+	 * Remove template placeholders from user-controlled plain text.
+	 */
+	function cccp_sanitize_template_plain_text( $raw ) {
+		if ( ! is_scalar( $raw ) ) {
+			return '';
+		}
+
+		$text = wp_unslash( (string) $raw );
+		$text = preg_replace( '/\{\{[^{}]*\}\}/', '', $text );
+		$text = sanitize_text_field( $text );
+
+		return trim( $text );
+	}
+}
 
 
 /** Read + sanitize attributes */
@@ -237,7 +253,7 @@ $cols           = isset( $attributes['cols'] ) ? max( 1, intval( $attributes['co
 $thumbs         = isset( $attributes['thumbs'] ) ? sanitize_key( $attributes['thumbs'] ) : '';
 $link_thumbs    = array_key_exists( 'linkThumbs', $attributes ) ? ( cccp_bool_to_string( $attributes['linkThumbs'], true ) === 'true' ) : true;
 $lazy_load      = array_key_exists( 'lazyLoad', $attributes ) ? ( cccp_bool_to_string( $attributes['lazyLoad'], true ) === 'true' ) : false;
-$more_text      = isset( $attributes['more'] ) ? $attributes['more'] : '';
+$more_text      = isset( $attributes['more'] ) ? cccp_sanitize_template_plain_text( $attributes['more'] ) : '';
 $subpage_title  = isset( $attributes['subpageTitle'] ) ? $attributes['subpageTitle'] : '';
 $use_legacy_css = isset( $attributes['useLegacyCSS'] ) ? ( cccp_bool_to_string( $attributes['useLegacyCSS'] ) === 'true' ) : false;
 

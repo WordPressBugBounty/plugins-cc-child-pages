@@ -3,7 +3,7 @@
  * Plugin Name: CC Child Pages
  * Plugin URI: https://ccplugins.co.uk/plugins/cc-child-pages/
  * Description: Display WordPress child pages in a responsive grid or list using a shortcode, Gutenberg block or Elementor widget.
- * Version:           2.1.1
+ * Version:           2.1.2
  * Requires at least: 6.7
  * Requires PHP:      7.4
  * Author: Caterham Computing
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Set up constants used within the plugin
  */
-define( 'CC_CHILD_PAGES_VERSION', '2.1.1' );
+define( 'CC_CHILD_PAGES_VERSION', '2.1.2' );
 
 
 /**

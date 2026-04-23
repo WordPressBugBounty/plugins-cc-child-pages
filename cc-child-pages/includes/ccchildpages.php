@@ -37,6 +37,27 @@ class ccchildpages {
 		load_plugin_textdomain( 'cc-child-pages', false, dirname( dirname( plugin_basename( __FILE__ ) ) ) . '/languages/' );
 	}
 
+	/**
+	 * Sanitize user-controlled plain text that may be inserted into plugin templates.
+	 *
+	 * Removes placeholder tokens such as {{link_target}} to prevent later template
+	 * substitutions from turning trusted text into executable HTML attributes.
+	 *
+	 * @param mixed $text Raw text.
+	 * @return string
+	 */
+	public static function sanitize_template_plain_text( $text ) {
+		if ( ! is_scalar( $text ) ) {
+			return '';
+		}
+
+		$text = wp_unslash( (string) $text );
+		$text = preg_replace( '/\{\{[^{}]*\}\}/', '', $text );
+		$text = sanitize_text_field( $text );
+
+		return trim( $text );
+	}
+
 	public static function show_child_pages( $atts ) {
 		// Get unique id for this instance of CC Child Pages
 		$cc_uid = self::get_unique_id();
@@ -327,7 +348,7 @@ class ccchildpages {
 			}
 		}
 
-		$more = esc_html( trim( $a['more'] ) ); // default
+		$more = esc_html( self::sanitize_template_plain_text( $a['more'] ) ); // default
 
 		// if class is specified, substitue value for skin class
 		if ( $a['class'] != '' ) {
@@ -643,9 +664,13 @@ class ccchildpages {
 
 					if ( $link_target != '' ) {
 						$title_html .= ' target="' . esc_attr( $link_target ) . '"';
+
+						if ( '_blank' === $link_target ) {
+							$title_html .= ' rel="noopener noreferrer"';
+						}
 					}
 
-					$title_html .= ' title="' . $title_value . '">' . $title_value . '</a>';
+					$title_html .= ' title="' . esc_attr( $title_value ) . '">' . $title_value . '</a>';
 					$title_class = ' class="ccpage_title ccpage_linked_title" title="' . esc_attr( $title_value ) . '"';
 				}
 
@@ -779,7 +804,7 @@ class ccchildpages {
 										// Attachment found, get thumbnail
 										$thumbnail = wp_get_attachment_image( $attachment_id, $thumbs, false, $thumb_attr );
 									} else {
-										$thumbnail .= '<img src="' . $video_img . '" alt="' . $title_value . '" title="' . $title_value . '" class="cc-child-pages-thumb"';
+										$thumbnail .= '<img src="' . esc_url( $video_img ) . '" alt="' . esc_attr( $title_value ) . '" title="' . esc_attr( $title_value ) . '" class="cc-child-pages-thumb"';
 										if ( $lazy_load ) {
 											$thumbnail .= ' loading="lazy"';
 										}
@@ -943,7 +968,7 @@ class ccchildpages {
 					$meta_more = trim( get_post_meta( $id, $use_custom_more, true ) );
 					// If value from custom field is set, use that - otherwise use page title
 					if ( $meta_more != '' ) {
-						$more_text = esc_html( trim( $meta_more ) );
+						$more_text = esc_html( self::sanitize_template_plain_text( $meta_more ) );
 					}
 				}
 
@@ -957,7 +982,7 @@ class ccchildpages {
 				$tmp_html = str_replace( '{{link}}', esc_url( $link ), $tmp_html );
 
 				if ( $link_target != '' ) {
-					$link_target = 'target="' . $link_target . '"';
+					$link_target = 'target="' . esc_attr( $link_target ) . '"';
 				}
 
 				$tmp_html = str_replace( '{{link_target}}', $link_target, $tmp_html );

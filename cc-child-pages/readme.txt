@@ -4,7 +4,7 @@ Donate link: https://ccplugins.co.uk/donate/
 Tags: child pages, subpages, page navigation, page list, elementor
 Requires at least: 6.7
 Tested up to: 6.9
-Stable tag: 2.1.1
+Stable tag: 2.1.2
 Requires PHP: 7.4
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -380,8 +380,11 @@ Yes. All text strings are translatable via standard `.po` and `.mo` files.
 
 == Upgrade Notice ==
 
+= 2.1.2 =
+This update includes important security improvements and is recommended for all users.
+
 = 2.1.1 =
-Fixes an issue with the Elementor widget that could prevent it from being deleted, reordered or moved within the Elementor editor. Existing layouts continue to work normally. Also, allows allows parent page ID to be set to 0 to show all top level pages.
+Fixes an issue with the Elementor widget that could prevent it from being deleted, reordered or moved within the Elementor editor. Existing layouts continue to work normally. Also, allows parent page ID to be set to 0 to show all top level pages.
 
 = 2.1.0 =
 Introduces Elementor widget integration and improved documentation.
@@ -391,9 +394,15 @@ Major update introducing Gutenberg block and modern CSS system.
 
 == Changelog ==
 
+= 2.1.2 =
+* Security: Improved sanitisation and output handling for user-defined text in frontend output.
+* Security: Enhanced validation within block rendering to ensure consistent handling of user input.
+* Security: Strengthened escaping of dynamic HTML attributes in generated markup.
+* Hardening: Improved security of links opened in new tabs.
+
 = 2.1.1 =
 * Fixed: Issue with the CC Child Pages Elementor widget that could prevent the widget from being deleted, reordered or moved within the Elementor editor.
-* Fixed: Allows allows parent page ID to be set to 0 to show all top level pages.
+* Fixed: Allows parent page ID to be set to 0 to show all top level pages.
 * Changed: Internal Elementor control key renamed from `id` to `parent_page_id` to avoid a conflict with Elementor's internal model attributes.
 * Compatibility: Existing Elementor layouts remain fully compatible through automatic fallback to the legacy `id` setting.
 
