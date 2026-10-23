@@ -3,7 +3,7 @@ Contributors: caterhamcomputing
 Donate link: https://ccplugins.co.uk/donate/
 Tags: child pages, subpages, page navigation, page list, elementor
 Requires at least: 6.7
-Tested up to: 6.9
+Tested up to: 7.0
 Stable tag: 2.1.2
 Requires PHP: 7.4
 License: GPL v2 or later
