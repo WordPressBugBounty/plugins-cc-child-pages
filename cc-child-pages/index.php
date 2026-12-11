@@ -3,7 +3,7 @@
  * Plugin Name: CC Child Pages
  * Plugin URI: https://ccplugins.co.uk/plugins/cc-child-pages/
  * Description: Display WordPress child pages in a responsive grid or list using a shortcode, Gutenberg block or Elementor widget.
- * Version:           2.1.2
+ * Version:           2.1.3
  * Requires at least: 6.7
  * Requires PHP:      7.4
  * Author: Caterham Computing
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Set up constants used within the plugin
  */
-define( 'CC_CHILD_PAGES_VERSION', '2.1.2' );
+define( 'CC_CHILD_PAGES_VERSION', '2.1.3' );
 
 
 /**
@@ -80,7 +80,7 @@ add_action( 'plugins_loaded', 'ccchildpages::load_plugin_textdomain' );
 
 require_once 'includes/ccchildpages_widget.php';
 // register widget
-function register_ccchildpages_widget() {
+function register_ccchildpages_widget() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Preserve the existing callback name.
 	register_widget( 'ccchildpages_widget' );
 }
 add_action( 'widgets_init', 'register_ccchildpages_widget' );
@@ -129,7 +129,7 @@ add_action(
 /**
  * Insert "CC Plugins" category immediately after "Media" (with legacy fallback).
  */
-function ccplugins_insert_category_after_media( $cats, $post ) {
+function ccplugins_insert_category_after_media( $cats, $post ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Preserve the existing callback name.
 	$slug  = 'ccplugins';
 	$title = __( 'CC Plugins', 'cc-child-pages' );
 	$new   = array(

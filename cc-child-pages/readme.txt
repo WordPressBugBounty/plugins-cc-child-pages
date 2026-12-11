@@ -3,8 +3,8 @@ Contributors: caterhamcomputing
 Donate link: https://ccplugins.co.uk/donate/
 Tags: child pages, subpages, page navigation, page list, elementor
 Requires at least: 6.7
-Tested up to: 7.0
-Stable tag: 2.1.2
+Tested up to: 7.2
+Stable tag: 2.1.3
 Requires PHP: 7.4
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -279,7 +279,10 @@ Pagination does not apply in list mode.
 By default:
 
 * Published pages are shown
-* Private pages are shown to authorised users
+* Private pages are shown in grids to authorised visitors; lists require an explicit private status.
+* Draft, pending, scheduled, trashed, inherited and other non-public statuses are not displayed.
+* The `any` status means only public statuses and private content the visitor is entitled to read.
+* Password-protected pages retain their title and navigation link, but their content, thumbnails and custom field overrides are hidden until the password is supplied.
 
 Specify manually:
 
@@ -380,6 +383,9 @@ Yes. All text strings are translatable via standard `.po` and `.mo` files.
 
 == Upgrade Notice ==
 
+= 2.1.3 =
+This security update restricts private content to authorised visitors and excludes unpublished content. Purge existing page caches after updating.
+
 = 2.1.2 =
 This update includes important security improvements and is recommended for all users.
 
@@ -393,6 +399,11 @@ Introduces Elementor widget integration and improved documentation.
 Major update introducing Gutenberg block and modern CSS system.
 
 == Changelog ==
+
+= 2.1.3 =
+* Security: Enforce visitor permissions and post visibility in grid and list output, including explicit status requests and block rendering.
+* Security: Protect password-restricted content and metadata overrides; suppress restricted parent identifiers and titles.
+* Hardening: Make status selection and personalised cache behaviour more explicit.
 
 = 2.1.2 =
 * Security: Improved sanitisation and output handling for user-defined text in frontend output.

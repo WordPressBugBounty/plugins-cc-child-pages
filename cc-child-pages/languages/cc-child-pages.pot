@@ -666,7 +666,7 @@ msgstr ""
 
 #: build/cc-child-pages/index.js:11
 #: src/components/PostStatusSelector.jsx:113
-msgid "Any (all public statuses)"
+msgid "Any (statuses visible to the visitor)"
 msgstr ""
 
 #: build/cc-child-pages/index.js:11
@@ -1116,7 +1116,7 @@ msgstr ""
 
 #: build/cc-child-pages/index.js:11
 #: src/cc-child-pages/edit.js:1696
-msgid "Statuses to include when querying posts."
+msgid "Select public statuses or private content. Each visitor must have permission to see private content."
 msgstr ""
 
 #: build/cc-child-pages/index.js:11
@@ -1197,4 +1197,8 @@ msgstr ""
 #: src/cc-child-pages/block.json
 msgctxt "block description"
 msgid "Display a list of child pages with flexible layouts, skins, and query options."
+msgstr ""
+
+#: includes/ccchildpages.php
+msgid "This content is password protected."
 msgstr ""

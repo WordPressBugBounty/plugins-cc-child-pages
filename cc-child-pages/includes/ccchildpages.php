@@ -7,6 +7,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * ccchildpages
  */
 
+require_once __DIR__ . '/class-ccchildpages-content-access.php';
+
 class ccchildpages {
 
 
@@ -34,7 +36,7 @@ class ccchildpages {
 	}
 
 	public static function load_plugin_textdomain() {
-		load_plugin_textdomain( 'cc-child-pages', false, dirname( dirname( plugin_basename( __FILE__ ) ) ) . '/languages/' );
+		load_plugin_textdomain( 'cc-child-pages', false, dirname( dirname( plugin_basename( __FILE__ ) ) ) . '/languages/' ); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- Retain the local languages path for manually installed and locally translated copies.
 	}
 
 	/**
@@ -79,7 +81,7 @@ class ccchildpages {
 				'page'                   => -1,
 				'cols'                   => '',
 				'depth'                  => '1',
-				'exclude'                => '',
+				'exclude'                => '', // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Public shortcode attribute default, not a database query.
 				'exclude_tree'           => '',
 				'skin'                   => 'simple',
 				'class'                  => '',
@@ -324,10 +326,10 @@ class ccchildpages {
 				$orderby = 'menu_order';
 		}
 
-		if ( $a['post_status'] == '' ) {
-			$post_status = '';
-		} else {
-			$post_status = explode( ',', $a['post_status'] );
+		// Preserve the historical array format for explicit statuses before extension filters.
+		$post_status = $a['post_status'];
+		if ( is_string( $post_status ) && '' !== $post_status ) {
+			$post_status = explode( ',', $post_status );
 		}
 
 		if ( strtolower( trim( $a['link_thumbs'] ) ) == 'true' ) {
@@ -385,7 +387,7 @@ class ccchildpages {
 				'child_of'    => $page_id,
 				'echo'        => 0,
 				'depth'       => $depth,
-				'exclude'     => $a['exclude'],
+				'exclude'     => $a['exclude'], // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Required page exclusion feature; filter before rendering to preserve list semantics.
 				'sort_order'  => $order,
 				'sort_column' => $orderby,
 			);
@@ -403,7 +405,7 @@ class ccchildpages {
 
 			$return_html = '<ul class="ccchildpages_list ccclearfix">';
 
-			$page_list = trim( wp_list_pages( $args ) );
+			$page_list = trim( CCChildPages_Content_Access::list_pages( $args ) );
 
 			if ( $page_list == '' ) {
 				return '';
@@ -441,7 +443,7 @@ class ccchildpages {
 			}
 
 			if ( trim( $a['exclude'] ) != '' ) {
-				$args['post__not_in'] = explode( ',', $a['exclude'] );
+				$args['post__not_in'] = explode( ',', $a['exclude'] ); // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- Required exclusion feature; database filtering preserves pagination and totals.
 			}
 
 			if ( $posts_per_page > 0 ) {
@@ -515,21 +517,40 @@ class ccchildpages {
 
 			$args = apply_filters( 'ccchildpages_query_args', $args, $a );
 
-			$parent = new WP_Query( $args );
+			$parent = CCChildPages_Content_Access::query( $args );
 
-			if ( ! $parent->have_posts() ) {
+			if ( ! $parent || ! $parent->have_posts() ) {
 				return '';
 			}
 
 			$page_count = 0;
+			$visibility_filtered = false;
 
 			while ( $parent->have_posts() ) {
 
 				$tmp_html = $inner_template;
 
+				// Skip inaccessible results before the_post() invokes WordPress rendering hooks.
+				$candidate = $parent->posts[ $parent->current_post + 1 ];
+				if ( ! CCChildPages_Content_Access::can_view( $candidate ) ) {
+					$parent->next_post();
+					$visibility_filtered = true;
+					continue;
+				}
+
 				$parent->the_post();
 
 				$id = get_the_ID();
+
+				// Check the actual result, before retrieving any content or metadata.
+				if ( ! CCChildPages_Content_Access::can_view( $id ) ) {
+					$visibility_filtered = true;
+					continue;
+				}
+				$password_required = post_password_required( $id );
+				if ( 'private' === get_post_status( $id ) || ( ! $password_required && '' !== get_post_field( 'post_password', $id, 'raw' ) ) ) {
+					CCChildPages_Content_Access::prevent_page_cache();
+				}
 
 				++$page_count;
 
@@ -554,8 +575,10 @@ class ccchildpages {
 				// Check to see if this page has a parent, and if it has add classes for the id and slug
 				if ( $page_parent_id = wp_get_post_parent_id( $id ) ) {
 					$page_class .= ' ccpage-has-parent';
-					$page_class .= ' ccpage-pid-' . $page_parent_id;
-					$page_class .= ' ccpage-parent-' . self::the_slug( $page_parent_id );
+					if ( CCChildPages_Content_Access::can_view( $page_parent_id ) ) {
+						$page_class .= ' ccpage-pid-' . $page_parent_id;
+						$page_class .= ' ccpage-parent-' . self::the_slug( $page_parent_id );
+					}
 				} else {
 					$page_class .= ' ccpage-top-level';
 					$page_class .= ' ccpage-pid-0';
@@ -571,7 +594,7 @@ class ccchildpages {
 				/* Check to see if custom link has been specified */
 				$use_custom_link = sanitize_key( $a['use_custom_link'] );
 
-				if ( ! empty( $use_custom_link ) ) {
+				if ( ! $password_required && ! empty( $use_custom_link ) ) {
 
 					// Retrieve raw meta value (could be anything)
 					$raw_meta_link = get_post_meta( $id, $use_custom_link, true );
@@ -601,7 +624,7 @@ class ccchildpages {
 				/* Check to see if custom target has been specified */
 				$use_custom_link_target = sanitize_key( $a['use_custom_link_target'] );
 
-				if ( ! empty( $use_custom_link_target ) ) {
+				if ( ! $password_required && ! empty( $use_custom_link_target ) ) {
 
 					$raw_meta_link_target = get_post_meta( $id, $use_custom_link_target, true );
 
@@ -647,7 +670,7 @@ class ccchildpages {
 				$meta_title       = ''; // default - no meta_title
 
 				// If meta title field specified, get the value
-				if ( $use_custom_title != '' ) {
+				if ( ! $password_required && $use_custom_title != '' ) {
 					// Get value of custom field to be used as title
 					$meta_title = trim( get_post_meta( $id, $use_custom_title, true ) );
 					// If value from custom field is set, use that - otherwise use page title
@@ -706,7 +729,7 @@ class ccchildpages {
 				$thumb_url   = '';
 				$thumbs_html = '';
 
-				if ( $thumbs != false ) {
+				if ( ! $password_required && $thumbs != false ) {
 
 					$thumbnail = '';
 
@@ -725,7 +748,7 @@ class ccchildpages {
 					? sanitize_key( $a['use_custom_thumbs'] )
 					: '';
 
-					if ( ! empty( $use_custom_thumbs ) ) {
+					if ( ! $password_required && ! empty( $use_custom_thumbs ) ) {
 
 						$custom_thumb = get_post_meta( $id, $use_custom_thumbs, true );
 
@@ -850,7 +873,12 @@ class ccchildpages {
 
 				$excerpt_template = apply_filters( 'ccchildpages_excerpt_template', '<div class="ccpages_excerpt">{{page_excerpt}}</div>', $a );
 
-				if ( $show_page_content ) {
+				if ( $password_required ) {
+					// Keep the normal title and link, but do not execute protected content.
+					if ( $show_page_content || ! $hide_excerpt ) {
+						$page_excerpt = str_replace( '{{page_excerpt}}', esc_html__( 'This content is password protected.', 'cc-child-pages' ), $excerpt_template );
+					}
+				} elseif ( $show_page_content ) {
 					if ( $hide_wp_more ) {
 						$page_excerpt = get_the_content( '' );
 					} else {
@@ -863,7 +891,7 @@ class ccchildpages {
 
 					$page_excerpt = do_shortcode( $page_excerpt );
 
-					$page_excerpt = apply_filters( 'the_content', $page_excerpt );
+					$page_excerpt = apply_filters( 'the_content', $page_excerpt ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Existing WordPress core hook.
 
 					$page_excerpt = str_replace( '{{page_excerpt}}', $page_excerpt, $excerpt_template );
 				} elseif ( ! $hide_excerpt ) {
@@ -877,7 +905,7 @@ class ccchildpages {
 					$meta_excerpt = ''; // default - no meta_excerpt
 
 					// If a meta excerpt field is specified, get and sanitise the value.
-					if ( ! empty( $use_custom_excerpt ) ) {
+					if ( ! $password_required && ! empty( $use_custom_excerpt ) ) {
 
 						$raw_meta_excerpt = get_post_meta( $id, $use_custom_excerpt, true );
 
@@ -900,7 +928,7 @@ class ccchildpages {
 						$page_excerpt = trim( $meta_excerpt );
 					} elseif ( has_excerpt() ) {
 						$page_excerpt = get_the_excerpt();
-						if ( str_word_count( strip_tags( $page_excerpt ) ) > $words && $truncate_excerpt ) {
+						if ( str_word_count( wp_strip_all_tags( $page_excerpt ) ) > $words && $truncate_excerpt ) {
 							$page_excerpt = wp_trim_words( $page_excerpt, $words, '...' );
 						}
 					} else {
@@ -945,7 +973,7 @@ class ccchildpages {
 
 					$child_list_template = apply_filters( 'ccchildpages_child_list_template', '<div class="ccsubpages">{{child_list_title}}<ul>{{child_list}}</ul></div>', $a );
 
-					$child_list = wp_list_pages( $child_args );
+					$child_list = CCChildPages_Content_Access::list_pages( $child_args );
 
 					if ( trim( $child_list ) != '' ) {
 						$child_list_html = str_replace( '{{child_list_title}}', $child_list_title, $child_list_template );
@@ -963,7 +991,7 @@ class ccchildpages {
 				$more_text       = $more; // default
 
 				// If meta more field specified, get the value
-				if ( $use_custom_more != '' ) {
+				if ( ! $password_required && $use_custom_more != '' ) {
 					// Get value of custom field to be used as excerpt
 					$meta_more = trim( get_post_meta( $id, $use_custom_more, true ) );
 					// If value from custom field is set, use that - otherwise use page title
@@ -990,7 +1018,7 @@ class ccchildpages {
 				$return_html .= $tmp_html;
 			}
 
-			if ( $posts_per_page > 0 && $page < 1 ) {
+			if ( ! $visibility_filtered && $posts_per_page > 0 && $page < 1 ) {
 
 				$cc_link_format = '?' . $ccpage_var . '=%#%';
 
@@ -1013,6 +1041,9 @@ class ccchildpages {
 
 			// Reset global post query
 			wp_reset_postdata();
+			if ( 0 === $page_count ) {
+				return '';
+			}
 		}
 
 		$return_html = str_replace( '{{ccchildpages}}', $return_html, $outer_template );
@@ -1211,7 +1242,7 @@ class ccchildpages {
 
 		// 2) Pages that have children (parents)
 		global $wpdb;
-		$parents_with_children = (int) $wpdb->get_var(
+		$parents_with_children = (int) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Aggregate count cached in the dashboard statistics transient for 12 hours.
 			"SELECT COUNT(DISTINCT p.post_parent)
          FROM {$wpdb->posts} p
          WHERE p.post_type = 'page'
@@ -1230,23 +1261,21 @@ class ccchildpages {
 			)
 		);
 
-		// Build a LIKE set for block comments: <!-- wp:block/name -->
-		$like_blocks = array();
-		foreach ( $block_slugs as $slug ) {
-			$like_blocks[] = $wpdb->prepare( 'post_content LIKE %s', '%<!-- wp:' . $wpdb->esc_like( $slug ) . ' %' );
+		// Construct the SQL from fixed fragments; all LIKE values are bound together.
+		$patterns = array( '%' . $wpdb->esc_like( '[child_pages' ) . '%' );
+		foreach ( (array) $block_slugs as $slug ) {
+			if ( is_string( $slug ) && '' !== $slug ) {
+				$patterns[] = '%<!-- wp:' . $wpdb->esc_like( $slug ) . ' %';
+			}
 		}
-		// Shortcode usage
-		$like_shortcode = $wpdb->prepare( 'post_content LIKE %s', '%[child_pages%' );
-
-		$where_fragments = array_merge( array( $like_shortcode ), $like_blocks );
-		$where_sql       = implode( ' OR ', $where_fragments );
-
+		$where_sql = implode( ' OR ', array_fill( 0, count( $patterns ), 'post_content LIKE %s' ) );
+		// The aggregate is cached with the other dashboard statistics below; the SQL fragments contain only fixed placeholders.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$pages_using_plugin = (int) $wpdb->get_var(
-			"SELECT COUNT(ID)
-           FROM {$wpdb->posts}
-          WHERE post_type = 'page'
-            AND post_status = 'publish'
-            AND ( {$where_sql} )"
+			$wpdb->prepare(
+				"SELECT COUNT(ID) FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish' AND ( {$where_sql} )", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Dynamic placeholders are generated from a fixed literal, one per bound LIKE pattern.
+				$patterns
+			)
 		);
 
 		// 4) Recently updated parent pages (IDs, max 5)
@@ -1270,7 +1299,7 @@ class ccchildpages {
 				array_filter(
 					$recent_parents,
 					static function ( $pid ) use ( $wpdb ) {
-						$count = (int) $wpdb->get_var(
+						$count = (int) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Parent existence count is part of the cached dashboard statistics.
 							$wpdb->prepare(
 								"SELECT COUNT(1) FROM {$wpdb->posts}
                   WHERE post_type = 'page'
@@ -1372,7 +1401,27 @@ class ccchildpages {
 
 	// Register settings ...
 	public static function register_options() {
-		register_setting( 'cc_child_pages', 'cc_child_pages' );
+		register_setting( 'cc_child_pages', 'cc_child_pages', array( 'sanitize_callback' => array( __CLASS__, 'sanitize_options' ) ) );
+	}
+
+	/** Sanitize the known settings without discarding stored extension options. */
+	public static function sanitize_options( $input ) {
+		$previous = get_option( 'cc_child_pages', array() );
+		$previous = is_array( $previous ) ? $previous : array();
+		if ( ! is_array( $input ) ) {
+			return $previous;
+		}
+		$output = $previous;
+		foreach ( array( 'show_button', 'link_skins', 'legacy_css' ) as $key ) {
+			if ( isset( $input[ $key ] ) && in_array( $input[ $key ], array( 'true', 'false' ), true ) ) {
+				$output[ $key ] = $input[ $key ];
+			}
+		}
+		if ( isset( $input['customcss'] ) && is_string( $input['customcss'] ) ) {
+			$output['customcss'] = self::sanitize_css( $input['customcss'] );
+		}
+		// Extensions can validate their own setting types; do not trust arbitrary new keys by default.
+		return apply_filters( 'ccchildpages_sanitize_options', $output, $input, $previous );
 	}
 
 	// Add submenu
@@ -1636,7 +1685,7 @@ class ccchildpages {
 		$query = array(
 			'post_type'  => 'attachment',
 			'fields'     => 'ids',
-			'meta_query' => array(
+			'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Legacy attachment lookup by filename; candidates are verified against the full attachment URL.
 				array(
 					'value'   => $file,
 					'compare' => 'LIKE',

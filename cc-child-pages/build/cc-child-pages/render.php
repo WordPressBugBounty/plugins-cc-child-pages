@@ -12,6 +12,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
+// WordPress includes this template inside a render callback. Keep its working variables local.
+( static function ( $attributes ) {
 // 1) Start with empty arrays
 $extra_classes = array();
 $extra_styles  = array(); // associative map preferred: [ '--my-css-variable1' => '15px', '--cmy-css-variable2' => '1em' ]
@@ -73,7 +75,7 @@ if ( ! function_exists( 'cccp_bool_to_string' ) ) {
 	/**
 	 * Normalize various boolean-y inputs (bool, "true"/"false", "1"/"0") to "true" or "false" (lowercase).
 	 */
-	function cccp_bool_to_string( $val, $default = false ) {
+	function cccp_bool_to_string( $val, $default = false ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Existing plugin helper name.
 		if ( is_bool( $val ) ) {
 			return $val ? 'true' : 'false';
 		}
@@ -90,7 +92,7 @@ if ( ! function_exists( 'cccp_bool_to_string' ) ) {
 	}
 }
 if ( ! function_exists( 'cccp_normalize_csv_ids' ) ) {
-	function cccp_normalize_csv_ids( $value ) {
+	function cccp_normalize_csv_ids( $value ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Existing plugin helper name.
 		$ids = is_array( $value ) ? $value : explode( ',', (string) $value );
 		$ids = array_map( 'trim', $ids );
 		$ids = array_filter( $ids, static fn( $v ) => $v !== '' );
@@ -101,7 +103,7 @@ if ( ! function_exists( 'cccp_normalize_csv_ids' ) ) {
 	}
 }
 if ( ! function_exists( 'cccp_sanitize_orderby' ) ) {
-	function cccp_sanitize_orderby( $val ) {
+	function cccp_sanitize_orderby( $val ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Existing plugin helper name.
 		$val     = (string) $val;
 		$allowed = array(
 			'none',
@@ -135,13 +137,13 @@ if ( ! function_exists( 'cccp_sanitize_orderby' ) ) {
 	}
 }
 if ( ! function_exists( 'cccp_sanitize_order' ) ) {
-	function cccp_sanitize_order( $val ) {
+	function cccp_sanitize_order( $val ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Existing plugin helper name.
 		$val = strtoupper( (string) $val );
 		return ( $val === 'ASC' || $val === 'DESC' ) ? $val : 'ASC';
 	}
 }
 if ( ! function_exists( 'cccp_sanitize_link_target' ) ) {
-	function cccp_sanitize_link_target( $raw ) {
+	function cccp_sanitize_link_target( $raw ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Existing plugin helper name.
 		if ( $raw === '' || $raw === null ) {
 			return '';
 		}
@@ -161,7 +163,7 @@ if ( ! function_exists( 'cccp_sanitize_meta_key' ) ) {
 	 * Do NOT force lowercase (meta keys can be case-sensitive).
 	 * Returns '' if invalid.
 	 */
-	function cccp_sanitize_meta_key( $raw ) {
+	function cccp_sanitize_meta_key( $raw ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Existing plugin helper name.
 		if ( $raw === null ) {
 			return '';
 		}
@@ -177,7 +179,7 @@ if ( ! function_exists( 'cccp_sanitize_template_plain_text' ) ) {
 	/**
 	 * Remove template placeholders from user-controlled plain text.
 	 */
-	function cccp_sanitize_template_plain_text( $raw ) {
+	function cccp_sanitize_template_plain_text( $raw ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Existing plugin helper name.
 		if ( ! is_scalar( $raw ) ) {
 			return '';
 		}
@@ -276,7 +278,7 @@ $custom_target_key = isset( $attributes['customLinkTargetField'] ) ? cccp_saniti
 $use_custom_thumbs = isset( $attributes['useCustomThumbs'] ) ? ( cccp_bool_to_string( $attributes['useCustomThumbs'] ) === 'true' ) : false;
 $custom_thumbs_key = isset( $attributes['customThumbsField'] ) ? cccp_sanitize_meta_key( $attributes['customThumbsField'] ) : '';
 ?>
-<div <?php echo $block_wrapper_attributes; ?>>
+<div <?php /* phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core returns escaped wrapper attributes. */ echo $block_wrapper_attributes; ?>>
 	<?php
 	$parts = array( '[child_pages' );
 
@@ -295,7 +297,7 @@ $custom_thumbs_key = isset( $attributes['customThumbsField'] ) ? cccp_sanitize_m
 			$parts[] = 'id="' . esc_attr( $id_csv ) . '"';
 		}
 		if ( $exclude_csv !== '' ) {
-			$parts[] = 'exclude="' . esc_attr( $exclude_csv ) . '"';
+			$parts[] = 'exclude="' . esc_attr( $exclude_csv ) . '"'; // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Constructs a shortcode attribute, not a database query.
 		}
 	}
 
@@ -436,3 +438,5 @@ $custom_thumbs_key = isset( $attributes['customThumbsField'] ) ? cccp_sanitize_m
 	echo do_shortcode( $cc_shortcode );
 	?>
 </div>
+<?php
+} )( $attributes );
